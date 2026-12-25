@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Daysill, decorative version
+
+   1. Fonts and variables
+   2. Base elements
+   3. Header and footer
+   4. Shared pieces (wrap, wallpaper, frames, scalloped trim, button)
+   5. Home: hero, gallery, about, contact
+   6. Project pages
+   7. Tablet and desktop
+   8. Motion preferences
+
+   Mobile-first. Photos and fonts are shared with the first version and
+   live in ../images and ../fonts.
+   ========================================================================== */
+
+
+/* 1. Fonts and variables
+   ========================================================================== */
+
+@font-face {
+  font-family: "Elsie Swash Caps";
+  src: url("../fonts/elsie-swash-caps.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* Colors */
+  --pistachio: #e6ead8;    /* page background */
+  --plum: #3a1c2c;         /* walls and main text */
+  --mauve: #6b4457;        /* secondary text on pistachio */
+  --marigold: #e7b04b;     /* rails, frames, about section */
+
+  /* Fonts */
+  --font-display: "Elsie Swash Caps", "Palatino Linotype", Georgia, serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Type sizes */
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --text-title: clamp(1.625rem, 1.45rem + 0.7vw, 2.125rem);
+  --text-heading: clamp(2.375rem, 1.8rem + 2.4vw, 4rem);
+  --text-display: clamp(2.875rem, 1.5rem + 5.4vw, 6.25rem);
+
+  /* Spacing */
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --gap: clamp(1rem, 2.4vw, 2.25rem);
+  --section: clamp(5rem, 10vw, 9rem);
+
+  /* Ornament */
+  --arch: 100vmax 100vmax 0 0;
+  --mat: clamp(0.5rem, 0.9vw, 0.875rem);   /* gap between frame and photo */
+  --scallop: 1.5rem;                       /* width of one scallop */
+}
+
+
+/* 2. Base elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pistachio);
+  color: var(--plum);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: var(--text-heading);
+}
+
+h3 {
+  font-size: var(--text-title);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--mauve);
+}
+
+a {
+  color: inherit;
+}
+
+/* The skip link moves focus here; the whole page needs no outline */
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 4px;
+}
+
+.wall :focus-visible {
+  outline-color: var(--marigold);
+}
+
+
+/* 3. Header and footer
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--marigold);
+  color: var(--plum);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 1rem;
+}
+
+.wordmark {
+  padding-block: 0.25rem;
+  color: var(--marigold);
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.site-nav a {
+  display: block;
+  padding-block: 0.625rem;
+  font-size: var(--text-small);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.2s;
+}
+
+.site-nav a:hover {
+  text-decoration-color: var(--marigold);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 2rem;
+  font-size: var(--text-small);
+}
+
+
+/* 4. Shared pieces
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Plain painted wall */
+.wall {
+  background: var(--plum);
+  color: var(--pistachio);
+}
+
+/* Papered wall, always behind pictures or a solid panel, never behind text */
+.wallpaper {
+  background: var(--plum) url("wallpaper.svg") 50% 0 / 6rem auto;
+}
+
+/* Marigold rail with a scalloped fringe hanging into the next section */
+.scallop {
+  position: relative;
+  border-bottom: 0.625rem solid var(--marigold);
+}
+
+.scallop::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 0.625rem - 1px);
+  left: 0;
+  right: 0;
+  height: calc(var(--scallop) / 2);
+  background: radial-gradient(circle at 50% 0, var(--marigold) 68%, transparent 71%)
+    50% 0 / var(--scallop) calc(var(--scallop) / 2) round;
+}
+
+/* Picture frame: a thin outline, a mat, then the photo */
+.frame {
+  overflow: hidden;
+  padding: var(--mat);
+  border: 2px solid var(--plum);
+  background: var(--pistachio);
+  transition: background-color 0.3s;
+}
+
+.wallpaper .frame {
+  border: 0;
+  background: var(--marigold);
+}
+
+.arch,
+.arch img {
+  border-radius: var(--arch);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100vmax;
+  background: var(--marigold);
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--pistachio);
+}
