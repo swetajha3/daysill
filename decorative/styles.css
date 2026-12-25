@@ -291,3 +291,210 @@ main:focus {
 .button:hover {
   background: var(--pistachio);
 }
+
+
+/* 5. Home
+   ========================================================================== */
+
+/* Hero: three arched pictures standing on the rail of a papered wall */
+.hero-text {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(2.5rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.hero-text p {
+  max-width: 34em;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.arcade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--gap);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.arcade .frame {
+  padding-bottom: 0;
+}
+
+.arcade img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.arcade .arcade-main {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+/* On phones this arch hangs on the wall, so it needs a bottom edge */
+.arcade .arcade-main {
+  padding-bottom: var(--mat);
+}
+
+.arcade-main img {
+  aspect-ratio: 4 / 5;
+  object-position: 62% 50%;
+}
+
+/* Gallery */
+.projects {
+  padding-block: calc(var(--section) + 1rem) var(--section);
+}
+
+.projects h2 {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem var(--gap);
+}
+
+.tile {
+  grid-column: 1 / -1;
+}
+
+.tile-half {
+  grid-column: span 1;
+}
+
+.tile a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tile .frame {
+  flex: 1;
+}
+
+.tile-photo {
+  height: 100%;
+  overflow: hidden;
+}
+
+.arch .tile-photo {
+  border-radius: var(--arch);
+}
+
+.tile-photo img {
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tile-half .tile-photo img {
+  aspect-ratio: 3 / 4;
+}
+
+/* Captions sit under the photo, so they never depend on hover */
+.tile-caption {
+  padding-top: 1rem;
+}
+
+.tile-half h3 {
+  font-size: 1.375rem;
+}
+
+.tile-caption p {
+  margin-top: 0.25rem;
+  color: var(--mauve);
+  font-size: var(--text-small);
+}
+
+.tile a:focus-visible .frame {
+  background: var(--marigold);
+}
+
+@media (hover: hover) {
+  .tile a:hover .frame {
+    background: var(--marigold);
+  }
+
+  .tile a:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* About */
+.about {
+  padding-block: var(--section);
+  background: var(--marigold);
+}
+
+.about-inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about .frame {
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+.about .frame img {
+  aspect-ratio: 5 / 4;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.about-text {
+  max-width: 34em;
+}
+
+.about-text p {
+  margin-top: 1.25rem;
+}
+
+/* Contact: a solid panel hung on the wallpaper */
+.contact {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.contact-panel {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  outline: 2px solid var(--plum);
+  outline-offset: calc(var(--mat) * -1);
+  background: var(--pistachio);
+  text-align: center;
+}
+
+.contact-panel p {
+  max-width: 32em;
+  margin: 1.25rem auto 0;
+}
+
+.contact-panel .contact-email {
+  max-width: none;
+  margin-top: 1.75rem;
+}
+
+.contact-email a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 0.8rem + 3vw, 3.125rem);
+  line-height: 1.3;
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+}
+
+.contact-email a:hover {
+  text-decoration-color: var(--plum);
+}
