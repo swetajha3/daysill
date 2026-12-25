@@ -9,12 +9,13 @@ The studio, projects, locations and years are made up. The photos are stock imag
 - `index.html`: hero, project gallery, about, contact
 - `lakeside-house.html`, `corner-flat.html`, `brick-loft.html`: project pages
 - `styles.css`: all styles, with colors, fonts, type sizes and spacing set as variables at the top
+- `decorative/`: a second, more ornate version of the same four pages, with its own `styles.css` and wallpaper pattern. It uses the shared `images/` and `fonts/` folders, so keep them together. Open `decorative/index.html` to view it.
 - `images/`: compressed WebP photos, each in a small and a large size
-- `fonts/`: Marcellus and Instrument Sans, with their licences
+- `fonts/`: Marcellus, Elsie Swash Caps and Instrument Sans, with their licences
 
 ## Before using this for a real studio
 
-- Replace `hello@daysill.example` in `index.html`. The `.example` domain is reserved, so mail sent to it will not arrive.
+- Replace `hello@daysill.example` in `index.html` and `decorative/index.html`. The `.example` domain is reserved, so mail sent to it will not arrive.
 - Replace the sample projects, photos and text.
 
 ## Photo sources
@@ -40,4 +41,4 @@ All photos were published on Unsplash under CC0 (public domain dedication) and a
 
 ## Fonts
 
-[Marcellus](https://fonts.google.com/specimen/Marcellus) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), both under the SIL Open Font License 1.1.
+[Marcellus](https://fonts.google.com/specimen/Marcellus), [Elsie Swash Caps](https://fonts.google.com/specimen/Elsie+Swash+Caps) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), all under the SIL Open Font License 1.1.
