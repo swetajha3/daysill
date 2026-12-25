@@ -406,3 +406,98 @@ main:focus {
 .contact-email a:hover {
   color: var(--tobacco);
 }
+
+
+/* 6. Project pages
+   ========================================================================== */
+
+.project-head {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.facts dt {
+  color: var(--stone);
+  font-size: var(--text-small);
+}
+
+.project-lead img {
+  max-height: 80vh;
+  object-fit: cover;
+}
+
+.project-text {
+  max-width: 38em;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.project-text p + p {
+  margin-top: 1.25rem;
+}
+
+.project-text .lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.project-text .sample-note {
+  color: var(--stone);
+  font-size: var(--text-small);
+}
+
+.photos {
+  display: grid;
+  gap: 2.5rem var(--gap);
+}
+
+.photos figure {
+  scroll-margin-top: 1.5rem;
+}
+
+.photos figcaption {
+  padding-top: 0.75rem;
+  color: var(--stone);
+  font-size: var(--text-small);
+}
+
+.project-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: var(--section);
+  padding-block: 2rem;
+  border-top: 6px solid var(--putty);
+}
+
+.project-nav a {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.2;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s;
+}
+
+.project-nav a:hover {
+  text-decoration-color: var(--tobacco);
+}
+
+.project-nav span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--stone);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+}
+
+.project-nav a:last-child {
+  text-align: right;
+}
