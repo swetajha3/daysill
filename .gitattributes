@@ -1,0 +1,4 @@
+# Store text files with consistent line endings; never alter images or fonts
+* text=auto
+*.webp binary
+*.woff2 binary
