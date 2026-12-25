@@ -501,3 +501,108 @@ main:focus {
 .project-nav a:last-child {
   text-align: right;
 }
+
+
+/* Tablet
+   ========================================================================== */
+
+@media (min-width: 700px) {
+  .hero-intro {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  /* Twelve columns. Each row pairs a wide tile with a narrow one, and the
+     row height comes from the wide tile. */
+  .gallery {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .tile-8 { grid-column: span 8; }
+  .tile-7 { grid-column: span 7; }
+  .tile-5 { grid-column: span 5; }
+  .tile-4 { grid-column: span 4; }
+
+  /* Narrow tiles stretch to match the wide tile beside them */
+  .tile-4 .tile-photo,
+  .tile-5 .tile-photo {
+    position: relative;
+  }
+
+  .tile-4 .tile-photo img,
+  .tile-5 .tile-photo img {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Same title size across a row keeps the photo ledges level */
+  .tile-half h3 {
+    font-size: var(--text-title);
+  }
+
+  .about {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 7rem);
+  }
+
+  .project-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .photos {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .photo-full { grid-column: 1 / -1; }
+  .photo-wide { grid-column: span 7; }
+  .photo-narrow { grid-column: span 5; }
+
+  /* Crops to the height of the photo beside it */
+  .photo-match {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-match img {
+    flex: 1;
+    contain: size;
+    object-fit: cover;
+    object-position: 25% 50%;
+  }
+}
+
+
+/* Desktop
+   ========================================================================== */
+
+@media (min-width: 1100px) {
+  .project-text {
+    margin-left: calc(100% / 12 * 5);
+  }
+}
+
+
+/* 7. Motion preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tile a:hover img {
+    transform: none;
+  }
+}
